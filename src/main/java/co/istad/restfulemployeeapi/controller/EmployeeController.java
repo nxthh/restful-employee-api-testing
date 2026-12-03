@@ -11,6 +11,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -20,9 +21,11 @@ public class EmployeeController {
 
     private final EmployeeService service;
 
+
+
     @GetMapping
     public PageResponse<EmployeeResponse> getAllEmployees(
-            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "1") int page,
             @RequestParam(required = false, defaultValue = "8") int size
     ) {
         return service.getAllWithPage(page, size);

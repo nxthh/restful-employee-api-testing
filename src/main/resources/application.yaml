@@ -19,7 +19,7 @@ spring:
       max-request-size: 25MB
 
 media:
-  location: /home/nxth/Documents/fullstack/backend/spring/restful-employee-api-testing/uploads
+  location: C:/Users/nxth/Desktop/restful-employee-api-testing/uploads
   client-url: /media
   base-url: http://localhost:8888
 

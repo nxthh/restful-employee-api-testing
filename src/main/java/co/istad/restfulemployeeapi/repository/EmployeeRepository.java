@@ -22,6 +22,8 @@ public interface EmployeeRepository extends JpaRepository<Employee, String> {
 
     boolean existsByEmail(String email);
 
+    Page<Employee> findActiveHighEarners(BigDecimal salary, Pageable pageable);
+
     List<Employee> findBySalaryGreaterThan(BigDecimal salary);
 
     List<Employee> findByNameStartsWithIgnoreCase(String name);
