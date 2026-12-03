@@ -14,7 +14,7 @@ import java.util.List;
 
 public interface EmployeeService {
 
-    PageResponse<EmployeeResponse>  findActiveHighEarners(BigDecimal salary, int page,int size);
+    PageResponse<EmployeeResponse> findActiveHighEarners(BigDecimal salary,int page, int size);
 
     // CRUD: Create, Read, Update, Delete
     List<EmployeeResponse> getAll();

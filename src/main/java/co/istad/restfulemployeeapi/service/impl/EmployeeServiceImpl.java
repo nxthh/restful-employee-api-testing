@@ -37,10 +37,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     @Override
     public PageResponse<EmployeeResponse> findActiveHighEarners(BigDecimal salary, int page, int size) {
 
-        if (page < 0 || size <=0) {
+        if(page < 0 || size < 0) {
             throw new ResponseStatusException(
                     HttpStatus.BAD_REQUEST,
-                    "Invalid page request"
+                    "Invalid page request."
             );
         }
 
@@ -48,8 +48,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         Page<Employee> employees = employeeRepository.findActiveHighEarners(salary, pageable);
 
-       return PageResponse.<EmployeeResponse>builder()
-                .content(employees.map(employeeMapper::toResponse).stream().toList())
+        return PageResponse.<EmployeeResponse>builder()
+                .content(employees.map(employeeMapper::toResponse).toList())
                 .size(employees.getSize())
                 .totalPages(employees.getTotalPages())
                 .pageNumber(page)

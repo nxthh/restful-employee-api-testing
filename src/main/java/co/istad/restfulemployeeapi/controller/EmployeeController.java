@@ -21,11 +21,21 @@ public class EmployeeController {
 
     private final EmployeeService service;
 
+    @GetMapping("/high-earners")
+    public PageResponse<EmployeeResponse> findActiveHighEarners(
+            @RequestParam("salary")BigDecimal salary,
+            @RequestParam(defaultValue = "1", required = false) int page,
+            @RequestParam(defaultValue = "8", required = false) int size
 
+    ) {
+
+        return service.findActiveHighEarners(salary, page, size);
+
+    }
 
     @GetMapping
     public PageResponse<EmployeeResponse> getAllEmployees(
-            @RequestParam(required = false, defaultValue = "1") int page,
+            @RequestParam(required = false, defaultValue = "0") int page,
             @RequestParam(required = false, defaultValue = "8") int size
     ) {
         return service.getAllWithPage(page, size);
