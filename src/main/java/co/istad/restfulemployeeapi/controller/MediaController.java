@@ -1,7 +1,11 @@
 package co.istad.restfulemployeeapi.controller;
 
+import co.istad.restfulemployeeapi.dto.media.CreateMediaRequest;
 import co.istad.restfulemployeeapi.dto.media.MediaResponse;
+import co.istad.restfulemployeeapi.dto.media.UpdateMediaRequest;
 import co.istad.restfulemployeeapi.service.MediaService;
+import co.istad.restfulemployeeapi.utils.PageResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -17,7 +21,44 @@ public class MediaController {
 
     private final MediaService mediaService;
 
-    @GetMapping("/{name}")
+    @PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
+    @ResponseStatus(HttpStatus.CREATED)
+    public MediaResponse createMedia(
+            @Valid @RequestBody CreateMediaRequest request
+    ) {
+        return mediaService.createMedia(request);
+    }
+
+    @GetMapping
+    public PageResponse<MediaResponse> getAllMedia(
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "10") int size,
+            @RequestParam(required = false, defaultValue = "createdAt") String sortBy,
+            @RequestParam(required = false, defaultValue = "desc") String direction
+    ) {
+        return mediaService.getAllMedia(page, size, sortBy, direction);
+    }
+
+    @GetMapping("/{id}")
+    public MediaResponse getMediaById(@PathVariable Long id) {
+        return mediaService.getMediaById(id);
+    }
+
+    @PutMapping("/{id}")
+    public MediaResponse updateMediaById(
+            @PathVariable Long id,
+            @Valid @RequestBody UpdateMediaRequest request
+    ) {
+        return mediaService.updateMediaById(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteMediaById(@PathVariable Long id) {
+        mediaService.deleteMediaById(id);
+    }
+
+    @GetMapping("/name/{name}")
     public MediaResponse getMediaByName(@PathVariable String name) {
         return mediaService.getMediaByName(name);
     }
